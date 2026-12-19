@@ -1,5 +1,6 @@
 // src/pages/Cotizacion.jsx
 import React, { useState, useEffect } from "react";
+import PedidoTrello from "../components/PedidoTrello.jsx";
 import { pesosData } from "../data/pesosData.js";
 import { Laminadofrio as dataFrio, Laminadocaliente as dataCaliente } from "../data/sidersaData.js";
 
@@ -98,6 +99,11 @@ export default function Cotizacion() {
       total105: subtotal * 1.105
     });
   };
+
+  const espesor = pesosData.find((item) => String(item.valor) === pesoChapa)?.espesor;
+  const medidasPedido = mode === "cano"
+    ? (largoSolicitadoCano > 0 ? `${largoSolicitadoCano} mm de largo` : "")
+    : (ancho > 0 && largo > 0 ? `${ancho} × ${largo} mm` : "");
 
   return (
     <section>
@@ -258,6 +264,11 @@ export default function Cotizacion() {
           <p>Total IVA 10.5%: <strong>${total.total105.toFixed(2)}</strong></p>
         </div>
       )}
+
+      <PedidoTrello
+        material={mode !== "cano" && espesor ? `${espesor} mm` : ""}
+        medidas={medidasPedido}
+      />
 
     </section>
   );
