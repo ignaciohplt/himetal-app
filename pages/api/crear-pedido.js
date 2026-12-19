@@ -28,8 +28,7 @@ export default async function handler(req, res) {
     PEDIDOS_CLAVE_INTERNA, TRELLO_API_KEY, TRELLO_TOKEN, TRELLO_PEDIDOS_LISTA_ID,
     TRELLO_ETIQUETA_NEGRO_ID, TRELLO_ETIQUETA_BLANCO_ID,
   } = process.env;
-  if (![PEDIDOS_CLAVE_INTERNA, TRELLO_API_KEY, TRELLO_TOKEN, TRELLO_PEDIDOS_LISTA_ID,
-    TRELLO_ETIQUETA_NEGRO_ID, TRELLO_ETIQUETA_BLANCO_ID].every(Boolean)) {
+  if (![PEDIDOS_CLAVE_INTERNA, TRELLO_API_KEY, TRELLO_TOKEN, TRELLO_PEDIDOS_LISTA_ID].every(Boolean)) {
     return res.status(503).json({ error: "Falta configurar la conexión con Trello." });
   }
 
@@ -84,7 +83,7 @@ export default async function handler(req, res) {
       },
       signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
-        name, desc, idList: TRELLO_PEDIDOS_LISTA_ID, idLabels: [etiqueta], due,
+        name, desc, idList: TRELLO_PEDIDOS_LISTA_ID, idLabels: etiqueta ? [etiqueta] : undefined, due,
         urlSource: pedido.plano || undefined,
       }),
     });
